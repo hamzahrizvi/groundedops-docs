@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GroundedOps</title>
+<meta name="description" content="GroundedOps: a support assistant that answers from product manuals, checks every answer against its sources, and is tested weekly by an office of AI agents.">
+<style>
+:root{--bg:#f6f2ea;--card:#fffdf8;--ink:#1b2033;--muted:#5d6275;--line:#e3dccd;--accent:#a8741a;--navy:#141826;--good:#2f7a57;--bad:#a14a3f}
+@media (prefers-color-scheme: dark){:root{--bg:#11141f;--card:#1a1f2e;--ink:#eee8dc;--muted:#a9adbb;--line:#2c3346;--accent:#d9a441;--good:#5cbf8f;--bad:#e08a7e}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;gap:18px;align-items:center;height:56px;overflow-x:auto;white-space:nowrap}
+header.top b{font-size:18px;margin-right:auto}
+header.top a{color:var(--muted);text-decoration:none;font-size:15px}
+header.top a:hover{color:var(--ink)}
+.hero{padding:72px 0 40px}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.08;margin:12px 0 18px;max-width:900px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 10px}
+h3{font-size:20px;margin:0 0 6px}
+.lead{font-size:20px;color:var(--muted);max-width:760px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.sub{color:var(--muted);max-width:780px;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:36px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat b{display:block;font-size:32px;line-height:1.1;color:var(--accent)}
+.stat span{font-size:14px;color:var(--muted)}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card .body{padding:16px 18px 18px}
+.card p{margin:4px 0 0;color:var(--muted);font-size:15px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+ol.pipe{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ol.pipe li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px 14px 64px;position:relative}
+ol.pipe li::before{content:counter(s);position:absolute;left:18px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:15px}
+ol.pipe li b{display:block}
+ol.pipe li span{color:var(--muted);font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.box p,.box li{color:var(--muted);font-size:15px;margin:0}
+.box ul{margin:6px 0 0;padding-left:18px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+figcaption{padding:12px 16px;font-size:14px;color:var(--muted)}
+figcaption b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.tablewrap{overflow-x:auto}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.up{color:var(--good);font-weight:700}
+.timeline{display:flex;gap:10px;flex-wrap:wrap}
+.timeline span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.timeline b{color:var(--accent)}
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <b>GroundedOps</b>
+  <a href="#videos">Videos</a><a href="#how">How it works</a><a href="#product">Product</a><a href="#office">Agent office</a><a href="#engineering">Engineering</a><a href="#results">Results</a><a href="#docs">Docs</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div class="kicker">Applied AI &middot; built June&ndash;November 2026</div>
+  <h1>A support assistant that answers from the manual &mdash; and says so when it can't.</h1>
+  <p class="lead">GroundedOps answers customer questions from a company's own manuals. Every answer is checked against the pages it came from before anyone sees it, and cites the manual and page. An office of AI agents tests it every week and proposes fixes, which merge only through a gate and a human's approval.</p>
+  <div class="btns"><a class="btn" href="#videos">Watch it work</a><a class="btn alt" href="#docs">Read the documentation</a><a class="btn alt" href="https://hamzahrizvi.github.io/">About the author</a></div>
+  <div class="stats">
+    <div class="stat"><b>6 months</b><span>first commit 1 Jun 2026, still shipping</span></div>
+    <div class="stat"><b>1,900+</b><span>commits across all branches</span></div>
+    <div class="stat"><b>1,179</b><span>automated tests in 156 test files</span></div>
+    <div class="stat"><b>v2 &rarr; v17</b><span>release line, June to November</span></div>
+    <div class="stat"><b>225</b><span>agent-built fixes merged through the gate</span></div>
+    <div class="stat"><b>14</b><span>admin console screens</span></div>
+  </div>
+  <p class="note">The source code is private and available on request. Everything on this page is taken from the repository, its test runs and the agent office's records, as of 25 November 2026.</p>
+</div>
+
+<section id="videos"><div class="wrap">
+  <div class="kicker">Videos</div>
+  <h2>See it working</h2>
+  <p class="sub">The widget and console videos are real screen recordings of a demo install loaded with nine public manuals from Huawei, Microsoft and Tesla. The answers were not staged or edited. The other two videos explain what happens behind the screen.</p>
+  <div class="videos">
+    <div class="card"><video controls preload="none" poster="media/widget.jpg" src="media/widget.mp4"></video><div class="body"><h3>1 &middot; The widget, as a customer sees it</h3><p>A verified answer that cites pages 10, 154 and 155 of the manual, then an honest refusal with a route to a person. 64 s.</p></div></div>
+    <div class="card"><video controls preload="none" poster="media/how-it-works.jpg" src="media/how-it-works.mp4"></video><div class="body"><h3>2 &middot; How an answer is made and checked</h3><p>Rewrite, reviewed FAQs, hybrid search, confidence gate, model routing and the entailment check. 58 s.</p></div></div>
+    <div class="card"><video controls preload="none" poster="media/console.jpg" src="media/console.mp4"></video><div class="body"><h3>3 &middot; The support console</h3><p>Products, documents, FAQs drafted from a 329-page manual, widget branding, answer checks, access and encrypted backups. 85 s.</p></div></div>
+    <div class="card"><video controls preload="none" poster="media/agent-office.jpg" src="media/agent-office.mp4"></video><div class="body"><h3>4 &middot; The agent office</h3><p>Eight AI departments that test the product blind, triage failures and build fixes behind a merge gate. 52 s.</p></div></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="kicker">How it works</div>
+  <h2>Every answer passes six steps</h2>
+  <p class="sub">Small models hallucinate when the retrieved pages are thin or off-topic. GroundedOps decides whether it can answer <em>before</em> writing anything, then checks what it wrote.</p>
+  <ol class="pipe">
+    <li><b>Understand the question</b><span>A follow-up such as &ldquo;and how long does that take?&rdquo; is rewritten to stand on its own before searching.</span></li>
+    <li><b>Reviewed answers first</b><span>Curated FAQs are matched first. A near-exact match is served instantly at no AI cost; a close match asks &ldquo;did you mean one of these?&rdquo;</span></li>
+    <li><b>Find the right pages</b><span>Keyword search (BM25) and meaning search (gte-modernbert embeddings) run over the manuals. Rank fusion merges the two lists, and a cross-encoder reranks the result. Tables, numbered steps and pictures are kept intact when documents are split.</span></li>
+    <li><b>Confidence gate</b><span>Nothing relevant: refuse and offer a person. Ambiguous: ask a clarifying question. Confident: go on and write the answer.</span></li>
+    <li><b>Write with the right model</b><span>Each question is routed to one of four roles: extract, fast, accurate or reasoning. It runs online with DeepSeek, OpenAI, Claude or a company gateway, or fully offline through Ollama. The mode can be switched without a restart.</span></li>
+    <li><b>Check before it is shown</b><span>An NLI cross-encoder tests every answer against its sources. A second-opinion check re-reads answers the first check holds back. An answer that cannot be verified is never shown.</span></li>
+  </ol>
+</div></section>
+
+<section id="product"><div class="wrap">
+  <div class="kicker">The product</div>
+  <h2>A widget for customers, a console for the support team</h2>
+  <div class="grid2" style="margin-bottom:28px">
+    <div class="box"><h3>Website widget</h3><ul>
+      <li>One <code>&lt;script&gt;</code> tag with no dependencies, plus a WordPress plugin.</li>
+      <li>Visitors choose a product first, so searches stay within the right manuals.</li>
+      <li>Answers cite the manual and pages, link to the PDF, and show pictures cut from the manual.</li>
+      <li>Contact and sales forms, a hand-off to support after a refusal, and ratings.</li>
+      <li>Answers in the visitor's language. French scored 96% and German and Spanish 95% of the English score.</li>
+    </ul></div>
+    <div class="box"><h3>Documents and FAQs</h3><ul>
+      <li>PDF, DOCX and TXT are parsed page by page. On-machine OCR reads scanned pages after an admin approves it.</li>
+      <li>Confluence sync, with a review step and an &ldquo;internal only&rdquo; flag.</li>
+      <li>FAQs are drafted from a manual by AI and saved only after a person reviews them.</li>
+      <li>A gap list of the questions the bot could not answer, most-asked first.</li>
+      <li>Document versions are tracked by hash. A failed re-index rolls back on its own.</li>
+    </ul></div>
+  </div>
+  <div class="gallery">
+    <figure><img src="img/console/overview.jpg" alt="Console overview with document, filing, FAQ and unanswered counts and a quick-setup checklist" loading="lazy"><figcaption><b>Overview.</b> What needs attention, and a guided setup.</figcaption></figure>
+    <figure><img src="img/console/faq-drafting.jpg" alt="FAQs being drafted from the Model 3 owner's manual, each with a checkbox for review" loading="lazy"><figcaption><b>FAQs drafted from a manual.</b> Nothing goes live until a person has read it.</figcaption></figure>
+    <figure><img src="img/console/products.jpg" alt="Products page with ranges and products" loading="lazy"><figcaption><b>Products.</b> Ranges and products; every document is filed against one.</figcaption></figure>
+    <figure><img src="img/console/documents.jpg" alt="Add documents form with category, product and internal flag" loading="lazy"><figcaption><b>Documents.</b> Upload, file against a product, or mark as internal.</figcaption></figure>
+    <figure><img src="img/console/widget-design.jpg" alt="Widget design page with a live preview" loading="lazy"><figcaption><b>Widget design.</b> Branding with a live preview.</figcaption></figure>
+    <figure><img src="img/console/answer-checks.jpg" alt="Advanced settings for checking answers before they are sent" loading="lazy"><figcaption><b>Answer checks.</b> Second opinion and retries, with measured effects written beside each setting.</figcaption></figure>
+    <figure><img src="img/console/access.jpg" alt="Access and limits for visitors without an account" loading="lazy"><figcaption><b>Access &amp; limits.</b> What visitors without an account may use, and how much.</figcaption></figure>
+    <figure><img src="img/console/backup.jpg" alt="Encrypted backup download form" loading="lazy"><figcaption><b>Backup.</b> Encrypted archives (AES-256-GCM, scrypt-derived key).</figcaption></figure>
+    <figure><img src="img/console/test-chat.jpg" alt="Test chat showing the widget as a customer sees it" loading="lazy"><figcaption><b>Test chat.</b> Staff try the real widget and report bad answers.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="office"><div class="wrap">
+  <div class="kicker">Quality</div>
+  <h2>An office of AI agents that tests and improves the product</h2>
+  <p class="sub">The agents are built with Claude Code and run on a schedule. They write blind test questions, grade the answers, triage failures, and build fixes on separate branches. A fix merges only through a regression gate, and a human approves every work order. No agent pushes or releases.</p>
+  <div class="grid3" style="margin-bottom:24px">
+    <div class="box"><h3>Customer</h3><p>Weekly. Writes blind questions from the manual text alone, grades the answers, and files one finding per type of failure.</p></div>
+    <div class="box"><h3>Product owner</h3><p>Triages findings, rejects fixes that only patch one question, approves at most three at a time, and writes the report for the human approver.</p></div>
+    <div class="box"><h3>Dev</h3><p>Builds one approved work order in its own git worktree, in three phases (plan, build, check). A cheaper junior model can do the build. Never merges.</p></div>
+    <div class="box"><h3>Security</h3><p>Fortnightly reviews, and a review of every branch before it can merge.</p></div>
+    <div class="box"><h3>Audit</h3><p>Weekly review of the cost and latency per answer, and of the agents themselves.</p></div>
+    <div class="box"><h3>R&amp;D, Marketing, Model picker</h3><p>Monthly research and market comparisons. The model picker chooses the model and effort for each job, so simple jobs run on lighter models.</p></div>
+  </div>
+  <div class="grid2">
+    <div class="box"><h3>The merge gate</h3><ul>
+      <li>No hidden &ldquo;sibling&rdquo; question may drop. These are questions written to catch fixes that only patch one case.</li>
+      <li>No previously right answer may turn wrong.</li>
+      <li>The overall score may not fall by more than 3 points.</li>
+      <li>Plus the product owner's &ldquo;ready to merge&rdquo; and Security's &ldquo;clear&rdquo;.</li>
+    </ul></div>
+    <div class="box"><h3>Seven weeks of the office (8 Oct&ndash;25 Nov)</h3><ul>
+      <li><b>479</b> work orders raised: <b>225</b> merged, <b>100</b> rejected, the rest done without code, deferred or still open.</li>
+      <li><b>1,402</b> agent jobs dispatched since 13 Oct, paced against a usage budget by an hourly dispatcher.</li>
+      <li><b>235</b> security reviews of branches; <b>105</b> blind test runs.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="engineering"><div class="wrap">
+  <div class="kicker">Engineering</div>
+  <h2>Tested, gated and secured like a product, not a demo</h2>
+  <div class="grid3">
+    <div class="box"><h3>Tests and evaluation</h3><ul>
+      <li>1,179 test functions across 156 files, run by CI on every push.</li>
+      <li>A scenario suite with 160 checks; CI requires at least 148 to pass.</li>
+      <li>An eval harness with a locked baseline and blind, multilingual, image and hold-out sets.</li>
+    </ul></div>
+    <div class="box"><h3>CI</h3><ul>
+      <li>Runs on every push and pull request, and nightly.</li>
+      <li>Requires a hash-pinned dependency lock that matches requirements, and runs a pip-audit vulnerability scan.</li>
+      <li>gitleaks scans the tree and every commit of every branch for secrets.</li>
+    </ul></div>
+    <div class="box"><h3>Security</h3><ul>
+      <li>Per-user accounts (Owner, Admin, Viewer) with scrypt-hashed passwords.</li>
+      <li>HMAC session tokens that end the moment an account is disabled.</li>
+      <li>Microsoft Entra ID and Google sign-in (OIDC with PKCE).</li>
+      <li>API keys encrypted at rest. The admin console is reachable only from the local network by default.</li>
+      <li>Visitor text is deleted after 90 days.</li>
+    </ul></div>
+    <div class="box"><h3>Deployment</h3><ul>
+      <li>One-click Windows install and run scripts, macOS/Linux scripts, and a Linux server guide.</li>
+      <li>Model versions pinned; runs offline once models are downloaded.</li>
+      <li>A Cloudflare tunnel option for exposing the widget.</li>
+    </ul></div>
+    <div class="box"><h3>Cost control</h3><ul>
+      <li>Provider failover with cooldowns, and an email alert before credit runs out.</li>
+      <li>Per-visitor quotas and signed widget tokens.</li>
+      <li>Answering FAQs needs no AI calls at all.</li>
+    </ul></div>
+    <div class="box"><h3>Also built</h3><ul>
+      <li>An MCP server so Claude Desktop, Claude Code or Cursor can ask the manuals.</li>
+      <li>A <a href="https://hamzahrizvi.github.io/groundedops-site/">marketing site</a> with its own &ldquo;Ask us&rdquo; bot, running as a separate instance.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="results"><div class="wrap">
+  <div class="kicker">Measured results</div>
+  <h2>Numbers, with their caveats</h2>
+  <p class="sub">Each blind run uses new questions, and the set grew from 40 to 80 harder questions in November. Scores from different runs are not directly comparable; a 40-question run varies by about 9 points from run to run.</p>
+  <div class="tablewrap"><table>
+    <tr><th>What</th><th>Result</th><th>When / source</th></tr>
+    <tr><td>Second-opinion answer check</td><td>Answered questions <span class="up">68% &rarr; 96%</span> (57 questions &times; 3 runs)</td><td>User guide</td></tr>
+    <tr><td>Original benchmark, fully offline</td><td><span class="up">69% &rarr; 100%</span> on 16 cases</td><td>Benchmarks file</td></tr>
+    <tr><td>Live stress test</td><td><span class="up">78.0% &rarr; 89.8%</span> of 59 turns as expected</td><td>25 Sep 2026</td></tr>
+    <tr><td>Blind test sets, 40 questions</td><td>75.0% on 8 Oct; 87&ndash;97% on runs from 19 to 22 Oct</td><td>Agent office runs</td></tr>
+    <tr><td>Blind test set, 80 harder questions</td><td>81.2%, against 92.9% for an AI model given each whole manual</td><td>23 Nov 2026</td></tr>
+    <tr><td>Chat keeps product scope (v17.3)</td><td><span class="up">86.2% &rarr; 91.7%</span></td><td>Release notes</td></tr>
+    <tr><td>Answers in other languages</td><td>French 96%, German 95%, Spanish 95% of the English score</td><td>22 Oct 2026</td></tr>
+    <tr><td>Cost and speed per answer</td><td>About $0.003 and a 12 s median on the hardest set, with DeepSeek V4 Flash</td><td>23 Nov 2026</td></tr>
+  </table></div>
+  <h3 style="margin-top:32px">Release history</h3>
+  <div class="timeline" style="margin-top:12px">
+    <span><b>v2.0</b> 5 Jun</span><span><b>v5.0</b> 17 Jun</span><span><b>v7.0</b> 2 Jul</span><span><b>v10.0</b> 14 Jul</span><span><b>v11.3</b> 7 Aug</span><span><b>v16.0</b> 25 Aug</span><span><b>v16.2</b> 11 Sep</span><span><b>v16.3</b> 25 Sep</span><span><b>v17.0</b> 8 Oct</span><span><b>v17.2</b> 30 Oct</span><span><b>v17.0-general</b> 17 Nov</span>
+  </div>
+</div></section>
+
+<section id="docs"><div class="wrap">
+  <div class="kicker">Documentation</div>
+  <h2>The full documents</h2>
+  <p class="sub">Copied from the private repository on 25 November 2026. Links inside them to source files will not open.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Document</th><th>What it covers</th></tr>
+    <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/SETUP.md">SETUP.md</a></td><td>Architecture, configuration and every setting (the project README).</td></tr>
+    <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/QUICKSTART.md">QUICKSTART.md</a></td><td>Install and first run.</td></tr>
+    <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/USER_GUIDE.md">USER_GUIDE.md</a></td><td>Using the chat and the admin console.</td></tr>
+    <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/PROJECT_MAP.md">PROJECT_MAP.md</a></td><td>How the code is laid out and how a question flows through it.</td></tr>
+    <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/docs/it-reviewer-sheet.md">IT reviewer sheet</a></td><td>Security and data handling, written for a customer's IT reviewer.</td></tr>
+    <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/docs/v17.3-changes.md">v17.3 changes</a></td><td>A release's changes, each with its measured effect.</td></tr>
+    <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/docs/general-test-20261111.md">General product test</a></td><td>The product run on a separate install with other companies' manuals.</td></tr>
+    <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/docs/cleanup-report.md">Clean-up report</a></td><td>A code clean-up review and what changed.</td></tr>
+  </table></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  The demo install uses publicly available manuals from Huawei, Microsoft and Tesla to show the product. GroundedOps is not affiliated with them.
+  Source code available on request. &middot; <a href="https://hamzahrizvi.github.io/">hamzahrizvi.github.io</a>
+</div></footer>
+</body>
+</html>

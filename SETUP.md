@@ -1,5 +1,11 @@
 # GroundedOps — Conversational RAG with Grounding Verification
 
+> **Note (25 Nov 2026):** this is the project README as it stands in the private
+> repository. Parts of it predate two changes: the React chat UI was retired (the
+> console's Test chat now loads the real widget), and Docker support was removed
+> in v17.3. Links to source files point into the private code.
+
+
 A retrieval-augmented question-answering system with a verification
 layer: every answer is checked against its retrieved sources before it's
 shown, and the system refuses (or asks for clarification) rather than

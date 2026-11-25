@@ -5,8 +5,10 @@ It checks every answer against the pages it found before showing it. When the
 manuals don't support an answer, it says so and offers a person instead of
 guessing.
 
-This repository holds the documentation and screenshots only. The source code is
-private and is available on request.
+**Website with videos: https://hamzahrizvi.github.io/groundedops-docs/**
+
+This repository holds the documentation, screenshots and videos only. The source
+code is private and is available on request.
 
 ![The widget answering a question from a product manual](docs/img/widget-demo.gif)
 

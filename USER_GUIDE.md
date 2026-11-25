@@ -45,9 +45,9 @@ local models and free the RAM.
 ## Adding your documents
 
 Open **Documents** in the left sidebar and upload your PDFs. The app
-reads, splits, and indexes them (this runs once per document). Note:
-scanned/photographed PDFs are not supported yet — documents must
-contain real text.
+reads, splits, and indexes them (this runs once per document). Scanned or
+photographed pages have no text layer; the app reads them with on-machine
+text recognition (OCR) once an admin approves it.
 
 ## Asking questions
 

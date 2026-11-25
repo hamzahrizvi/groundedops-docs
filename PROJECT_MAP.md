@@ -1,11 +1,17 @@
 # GroundedOps — project map
 
+> **Note (25 Nov 2026):** this is the project README as it stands in the private
+> repository. Parts of it predate two changes: the React chat UI was retired (the
+> console's Test chat now loads the real widget), and Docker support was removed
+> in v17.3. Links to source files point into the private code.
+
+
 Orientation for a new session working in this folder. Repo root:
 `C:\Users\hrizvi\Downloads\Git\groundedops`, branch `main`.
 
 **What it is:** retrieval-augmented Q&A with a verification layer — every answer is
 checked against its retrieved sources before display, and the system refuses or asks
-for clarification rather than guessing. FastAPI backend, React chat UI, an embeddable
+for clarification rather than guessing. FastAPI backend, an embeddable
 single-file website widget, and a standalone HTML admin console. Runs Online (DeepSeek
 / OpenAI / Claude) or Free/offline (Ollama), switchable at runtime.
 
@@ -97,7 +103,7 @@ groundedops/
     │                             heading forces a boundary and rides along as
     │                             `section` metadata (74% of chunks carry one)
     ├── ingest.py                 parse → chunk → breadcrumb → embed → store
-    ├── embeddings.py             all-MiniLM-L6-v2 wrapper
+    ├── embeddings.py             gte-modernbert-base wrapper (was all-MiniLM-L6-v2 before v15)
     ├── retrieval_db.py           hybrid BM25 + dense, RRF-merged, scope-aware
     ├── reranker.py               sigmoid-calibrated cross-encoder
     ├── router.py                 semantic query classification

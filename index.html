@@ -4,259 +4,513 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GroundedOps</title>
-<meta name="description" content="GroundedOps: a support assistant that answers from product manuals, checks every answer against its sources, and is tested weekly by an office of AI agents.">
+<meta name="description" content="GroundedOps answers customer questions from a company's own manuals, checks every answer against the page it came from, and is tested every week by an office of AI agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&'IntersectionObserver' in window){document.documentElement.classList.add('js')}</script>
 <style>
-:root{--bg:#f6f2ea;--card:#fffdf8;--ink:#1b2033;--muted:#5d6275;--line:#e3dccd;--accent:#a8741a;--navy:#141826;--good:#2f7a57;--bad:#a14a3f}
-@media (prefers-color-scheme: dark){:root{--bg:#11141f;--card:#1a1f2e;--ink:#eee8dc;--muted:#a9adbb;--line:#2c3346;--accent:#d9a441;--good:#5cbf8f;--bad:#e08a7e}}
+:root{
+  --ground:#F5F2EA;--surface:#FFFDF8;--sunk:#ECE7DB;--ink:#1A1C29;--ink-2:#454857;--muted:#767887;
+  --line:#E1DBCD;--line-2:#CFC7B5;--accent:#2C3A66;--on-accent:#FFFDF8;--accent-soft:#E3E6F0;
+  --caveat:#8A6516;--caveat-soft:#F2E8D2;--mark:#F3E3A8;--shadow:0 18px 44px rgba(26,28,41,.08);
+  --display:'Archivo','Helvetica Neue',Arial,sans-serif;--body:'IBM Plex Serif',Georgia,serif;
+  --serif:'Instrument Serif','IBM Plex Serif',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --wrap:1120px;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root{
+  --ground:#11131D;--surface:#181B28;--sunk:#0D0F17;--ink:#EEE9DE;--ink-2:#BDB8AD;--muted:#8D8A84;
+  --line:#262A3A;--line-2:#363B4F;--accent:#9DB0E6;--on-accent:#11131D;--accent-soft:#1F2640;
+  --caveat:#D9B566;--caveat-soft:#2A2416;--mark:#4A4220;--shadow:0 18px 44px rgba(0,0,0,.35)}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
-a{color:var(--accent)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;gap:18px;align-items:center;height:56px;overflow-x:auto;white-space:nowrap}
-header.top b{font-size:18px;margin-right:auto}
-header.top a{color:var(--muted);text-decoration:none;font-size:15px}
-header.top a:hover{color:var(--ink)}
-.hero{padding:72px 0 40px}
-.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
-h1{font-size:clamp(34px,5vw,56px);line-height:1.08;margin:12px 0 18px;max-width:900px}
-h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 10px}
-h3{font-size:20px;margin:0 0 6px}
-.lead{font-size:20px;color:var(--muted);max-width:760px}
-section{padding:56px 0;border-top:1px solid var(--line)}
-.sub{color:var(--muted);max-width:780px;margin:0 0 28px}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.btn{display:inline-block;padding:12px 20px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
-.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:36px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.stat b{display:block;font-size:32px;line-height:1.1;color:var(--accent)}
-.stat span{font-size:14px;color:var(--muted)}
-.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.card .body{padding:16px 18px 18px}
-.card p{margin:4px 0 0;color:var(--muted);font-size:15px}
-video{display:block;width:100%;aspect-ratio:16/9;background:#000}
-ol.pipe{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
-ol.pipe li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px 14px 64px;position:relative}
-ol.pipe li::before{content:counter(s);position:absolute;left:18px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:15px}
-ol.pipe li b{display:block}
-ol.pipe li span{color:var(--muted);font-size:15px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.box p,.box li{color:var(--muted);font-size:15px;margin:0}
-.box ul{margin:6px 0 0;padding-left:18px}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-figure img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
-figcaption{padding:12px 16px;font-size:14px;color:var(--muted)}
-figcaption b{color:var(--ink)}
-table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-tr:last-child td{border-bottom:0}
-.tablewrap{overflow-x:auto}
-.note{font-size:14px;color:var(--muted);margin-top:14px}
-.up{color:var(--good);font-weight:700}
-.timeline{display:flex;gap:10px;flex-wrap:wrap}
-.timeline span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
-.timeline b{color:var(--accent)}
-footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16.5px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.lbl{font:500 11.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+em.s,.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.025em;margin:0}
+h2{font-size:clamp(30px,4.6vw,54px);line-height:1.02;font-weight:800;max-width:16ch}
+h2 .s{font-size:1.12em}
+h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* progress + pill nav */
+.bar{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:20}
+.navwrap{position:fixed;top:14px;left:0;right:0;z-index:15;display:flex;justify-content:center;padding:0 12px;pointer-events:none}
+.pill{pointer-events:auto;display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:var(--shadow);overflow-x:auto;scrollbar-width:none;max-width:100%}
+.pill::-webkit-scrollbar{display:none}
+.pill .mark{font:800 13px var(--display);letter-spacing:-.02em;padding:0 12px 0 10px;white-space:nowrap;text-decoration:none}
+.pill a.t{font:500 11.5px var(--mono);letter-spacing:.05em;text-decoration:none;color:var(--ink-2);padding:8px 13px;border-radius:999px;white-space:nowrap;transition:background .3s var(--ease),color .3s}
+.pill a.t:hover{color:var(--ink)}
+.pill a.t.active{background:var(--accent);color:var(--on-accent)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+/* hero */
+.hero{min-height:100vh;display:grid;align-content:center;padding:110px 0 56px;position:relative}
+.hgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative}
+h1{font-size:clamp(40px,6.4vw,82px);line-height:.98;font-weight:800;letter-spacing:-.045em}
+h1 .w{display:inline-block}
+.js h1 .w{opacity:0;transform:translateY(.5em);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js h1.go .w{opacity:1;transform:none}
+h1 .s{font-size:1.1em;color:var(--accent)}
+.hl{position:relative;white-space:nowrap}
+.hl::after{content:"";position:absolute;left:-.05em;right:-.05em;bottom:.06em;height:.34em;background:var(--mark);z-index:-1;transform:scaleX(0);transform-origin:0 50%;transition:transform 1s var(--ease) .9s}
+h1.go .hl::after,html:not(.js) .hl::after{transform:scaleX(1)}
+.lead{margin-top:22px;font-size:19px;color:var(--ink-2);max-width:34ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font:500 13px var(--mono);letter-spacing:.03em;text-decoration:none;border:1px solid var(--line-2);color:var(--ink);transition:border-color .3s,background .3s}
+.btn:hover{border-color:var(--ink)}
+.btn.p{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn .ico{width:15px;height:15px;transition:transform .3s var(--ease)}
+.btn:hover .ico{transform:translateX(3px)}
+
+/* the manual page graphic */
+.page{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:30px 30px 26px;box-shadow:9px 9px 0 -1px var(--sunk),9px 9px 0 0 var(--line),var(--shadow);transform:rotate(1.2deg)}
+.page .head{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+.ln{height:7px;border-radius:2px;background:var(--line);margin:10px 0}
+.ln.h{height:10px;width:46%;background:var(--line-2);margin:18px 0 14px}
+.hit{position:relative;margin:12px -8px;padding:6px 8px;border-radius:3px}
+.hit .ln{margin:6px 0;background:var(--line-2)}
+.hit::before{content:"";position:absolute;inset:0;background:var(--mark);border-radius:3px;transform:scaleX(0);transform-origin:0 50%;transition:transform 1s var(--ease) 1.4s;z-index:0}
+.hit .ln{position:relative;z-index:1}
+.go .hit::before,html:not(.js) .hit::before{transform:scaleX(1)}
+.margin{position:absolute;right:-74px;top:50%;transform:translateY(-50%);font:500 11px var(--mono);color:var(--accent);white-space:nowrap;display:flex;align-items:center;gap:6px;opacity:0;transition:opacity .6s 2.1s}
+.margin::before{content:"";width:28px;border-top:1px solid var(--accent)}
+.go .margin,html:not(.js) .margin{opacity:1}
+.stamp{position:absolute;right:20px;bottom:-26px;width:92px;height:92px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);display:grid;place-items:center;text-align:center;font:500 9.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;transform:rotate(-12deg) scale(1.6);opacity:0;transition:transform .45s cubic-bezier(.3,1.6,.5,1) 2.6s,opacity .2s 2.6s;background:color-mix(in srgb,var(--surface) 85%,transparent)}
+.stamp b{display:block;font:800 15px var(--display);letter-spacing:-.01em;text-transform:none}
+.go .stamp,html:not(.js) .stamp{transform:rotate(-12deg) scale(1);opacity:1}
+.ans{margin-top:44px;font:400 13px/1.5 var(--mono);color:var(--ink-2);display:flex;gap:10px;align-items:flex-start}
+.ans .ico{color:var(--accent);margin-top:1px}
+
+/* figures strip */
+.figs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line);margin-top:64px}
+.fig{padding:18px 16px 18px 0}
+.fig+.fig{border-left:1px solid var(--line);padding-left:16px}
+.fig b{display:block;font:800 clamp(26px,3vw,38px)/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.fig span{display:block;margin-top:8px;font:400 12px/1.45 var(--mono);color:var(--muted)}
+
+section{padding:112px 0;position:relative}
+.shead{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-bottom:56px;align-items:start}
+.shead .lbl{padding-top:12px;border-top:1px solid var(--ink);display:flex;gap:10px}
+.shead .lbl i{font-style:normal;color:var(--accent)}
+.shead p.sub{margin-top:18px;color:var(--ink-2);max-width:54ch;font-size:17px}
+
+/* videos: one player, chapter tabs */
+.theatre{display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:start}
+.screen{position:relative;border-radius:6px;overflow:hidden;background:#000;box-shadow:var(--shadow)}
+.screen video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.chapters{display:flex;flex-direction:column;position:relative}
+.chap{all:unset;cursor:pointer;display:grid;grid-template-columns:30px 1fr;gap:4px 10px;padding:14px 12px;border-radius:6px;position:relative;z-index:1}
+.chap .n{font:500 12px var(--mono);color:var(--muted);padding-top:2px}
+.chap b{font:700 15px/1.3 var(--display);letter-spacing:-.01em}
+.chap .n{grid-column:1;grid-row:1/3}
+.chap b{grid-column:2}
+.chap span:not(.n){grid-column:2;font:400 12px var(--mono);color:var(--muted)}
+.chap:focus-visible{outline:2px solid var(--accent)}
+.glide{position:absolute;left:0;right:0;border-radius:6px;background:var(--surface);border:1px solid var(--line);transition:top .45s var(--ease),height .45s var(--ease);z-index:0}
+.chap.on .n{color:var(--accent)}
+.vcap{margin-top:16px;color:var(--ink-2);font-size:15px;max-width:70ch}
+
+/* pipeline */
+.track{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-top:1px solid var(--line-2)}
+.track::before{content:"";position:absolute;top:-1px;left:0;height:1px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform 2.4s var(--ease)}
+.track.in::before{transform:scaleX(1)}
+.tok{position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--accent-soft);animation:run 9s var(--ease) infinite;animation-play-state:paused}
+.track.in .tok{animation-play-state:running}
+@keyframes run{0%{left:0;opacity:0}6%{opacity:1}88%{left:calc(100% - 11px);opacity:1}100%{left:calc(100% - 11px);opacity:0}}
+.gate{padding:26px 18px 0 0;position:relative}
+.gate::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--ground);border:1px solid var(--line-2)}
+.gate .n{font:500 11.5px var(--mono);color:var(--accent)}
+.gate h3{margin:10px 0 8px;font-size:18px;line-height:1.15}
+.gate p{font-size:14px;color:var(--ink-2);line-height:1.5}
+.fork{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.fork span{font:500 10.5px var(--mono);padding:3px 8px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2)}
+.fork span.g{border-color:var(--accent);color:var(--accent)}
+
+/* drawers */
+details.dr{border-top:1px solid var(--line);margin-top:48px}
+details.dr+details.dr{margin-top:0}
+details.dr:last-of-type{border-bottom:1px solid var(--line)}
+details.dr summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 0;font:500 12.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+details.dr summary::-webkit-details-marker{display:none}
+details.dr summary .ico{transition:transform .35s var(--ease);margin-left:auto}
+details.dr[open] summary .ico{transform:rotate(45deg)}
+details.dr summary:hover{color:var(--ink)}
+.drbody{padding:4px 0 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px 40px}
+.drbody p,.drbody li{font-size:15px;color:var(--ink-2)}
+.drbody h3{margin-bottom:6px}
+.drbody ul{margin:0;padding-left:18px}
+
+/* product split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line-2)}
+.side{padding:28px 36px 8px 0}
+.side+.side{border-left:1px solid var(--line);padding-left:36px;padding-right:0}
+.side .lbl{display:flex;align-items:center;gap:8px;color:var(--accent);margin-bottom:18px}
+.row{display:grid;grid-template-columns:22px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .ico{color:var(--accent);margin-top:3px;transition:transform .35s var(--ease)}
+.row:hover .ico{transform:scale(1.15) rotate(-6deg)}
+.row b{font:700 15.5px/1.3 var(--display);letter-spacing:-.01em;display:block}
+.row span{font-size:14.5px;color:var(--ink-2)}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 24px 22px;margin:48px calc(50% - 50vw) 0;scrollbar-width:thin}
+.strip figure{flex:0 0 min(78vw,440px);margin:0;scroll-snap-align:center}
+.strip img{display:block;width:100%;border-radius:6px;border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .5s var(--ease)}
+.strip figure:hover img{transform:translateY(-4px)}
+.strip figcaption{margin-top:12px;font:400 12.5px/1.5 var(--mono);color:var(--muted)}
+.strip figcaption b{color:var(--ink);font-weight:500}
+
+/* office */
+.office{display:grid;grid-template-columns:1.25fr .75fr;gap:56px}
+.dept{display:grid;grid-template-columns:150px 92px 1fr;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .3s var(--ease)}
+.dept:first-child{border-top:1px solid var(--line-2)}
+.dept:hover{padding-left:8px}
+.dept b{font:700 16px var(--display);letter-spacing:-.01em}
+.dept .c{font:500 11px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+.dept p{font-size:14.5px;color:var(--ink-2);line-height:1.5}
+.ring{position:relative;width:min(100%,280px);aspect-ratio:1;margin:0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:0 1000;transition:stroke-dasharray 2s var(--ease) .2s}
+.ring .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .mid b{font:800 56px/1 var(--display);letter-spacing:-.05em}
+.ring .mid span{font:400 12px/1.5 var(--mono);color:var(--muted);margin-top:8px}
+.gatelist{margin-top:40px}
+.gatelist .lbl{margin-bottom:12px;display:block}
+.gl{display:flex;gap:12px;align-items:flex-start;padding:9px 0;font-size:14.5px;color:var(--ink-2)}
+.gl svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--accent)}
+.gl svg path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .5s var(--ease)}
+.in .gl svg path{stroke-dashoffset:0}
+.in .gl:nth-child(3) svg path{transition-delay:.25s}.in .gl:nth-child(4) svg path{transition-delay:.5s}.in .gl:nth-child(5) svg path{transition-delay:.75s}
+
+/* proof */
+.proof{display:grid;grid-template-columns:auto 1fr;gap:64px;align-items:center}
+.dots{display:grid;grid-template-columns:repeat(10,22px);gap:9px}
+.dot{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--accent);transform:scale(0);transition:transform .45s cubic-bezier(.3,1.5,.5,1),background .3s}
+.dot.f{background:var(--accent)}
+.dot.h{background:linear-gradient(90deg,var(--accent) 50%,transparent 50%)}
+.dot.o{border-style:dashed;border-color:var(--muted)}
+.in .dot{transform:scale(1)}
+.key{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font:400 12px var(--mono);color:var(--muted)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--accent);margin-right:6px;vertical-align:-1px}
+.key i.f{background:var(--accent)}.key i.h{background:linear-gradient(90deg,var(--accent) 50%,transparent 50%)}.key i.o{border-style:dashed;border-color:var(--muted)}
+.big{font:800 clamp(64px,10vw,132px)/.9 var(--display);letter-spacing:-.06em}
+.big .s{font-size:.6em;color:var(--accent);letter-spacing:-.02em}
+.caveat{margin-top:20px;display:flex;gap:10px;align-items:flex-start;background:var(--caveat-soft);color:var(--caveat);padding:12px 14px;border-radius:6px;font:400 13px/1.55 var(--mono);max-width:60ch}
+.ledger{margin-top:72px;border-top:1px solid var(--ink)}
+.lr{display:grid;grid-template-columns:minmax(140px,220px) 1fr 200px;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.lr .v{font:800 26px/1.1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.lr .v small{font:400 13px var(--mono);color:var(--muted);letter-spacing:0;margin-left:4px}
+.lr .w{font-size:15.5px;color:var(--ink)}
+.lr .w em{display:block;font-size:14px;color:var(--ink-2);font-style:normal}
+.lr .src{font:400 11.5px/1.5 var(--mono);color:var(--muted);text-align:right}
+
+/* releases */
+.rel{position:relative;display:flex;justify-content:space-between;margin:70px 0 0;padding-top:28px}
+.rel::before{content:"";position:absolute;top:5px;left:0;right:0;border-top:1px solid var(--line-2)}
+.rel div{position:relative;text-align:center;flex:1}
+.rel div::before{content:"";position:absolute;top:-28px;left:50%;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:var(--ground);border:1.5px solid var(--accent);transition:background .4s}
+.rel.in div::before{background:var(--accent)}
+.rel b{display:block;font:700 13px var(--display)}
+.rel span{font:400 11px var(--mono);color:var(--muted)}
+
+/* spec + docs */
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.sp{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.sp .lbl{padding-top:3px}
+.sp p{font-size:15px;color:var(--ink-2)}
+.docs a.d{display:grid;grid-template-columns:1fr auto;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:center}
+.docs a.d:first-child{border-top:1px solid var(--ink)}
+.docs a.d b{font:700 clamp(20px,2.4vw,28px)/1.1 var(--display);letter-spacing:-.03em;transition:color .3s}
+.docs a.d span{display:block;margin-top:4px;font-size:14.5px;color:var(--ink-2)}
+.docs a.d .ico{width:26px;height:26px;transition:transform .4s var(--ease)}
+.docs a.d:hover b{color:var(--accent)}
+.docs a.d:hover .ico{transform:translate(4px,-4px)}
+
+footer{padding:56px 0 70px;border-top:1px solid var(--line);font:400 12.5px/1.7 var(--mono);color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{color:var(--ink-2)}
+
+@media (max-width:980px){
+  .hgrid,.theatre,.office,.proof{grid-template-columns:1fr}
+  .page{max-width:460px;margin:0 auto}.margin{display:none}
+  .chapters{display:grid;grid-template-columns:1fr 1fr}.glide{display:none}.chap.on{background:var(--surface)}
+  .track{grid-template-columns:repeat(3,1fr);row-gap:34px}.track::before,.tok{display:none}
+  .figs{grid-template-columns:repeat(3,1fr)}.fig:nth-child(4){border-left:0;padding-left:0}
+  .shead{grid-template-columns:1fr;gap:18px}
+}
+@media (max-width:700px){
+  section{padding:80px 0}
+  .split,.spec{grid-template-columns:1fr}.side+.side{border-left:0;padding-left:0;border-top:1px solid var(--line)}.side{padding-right:0}
+  .track{grid-template-columns:1fr 1fr}
+  .figs{grid-template-columns:1fr 1fr}.fig,.fig+.fig{border-left:0;padding-left:0}.fig:nth-child(odd)+.fig{border-left:1px solid var(--line);padding-left:16px}
+  .dept{grid-template-columns:1fr auto}.dept p{grid-column:1/-1}
+  .lr{grid-template-columns:1fr}.lr .src{text-align:left}
+  .rel{flex-wrap:wrap;row-gap:44px}.rel div{flex:0 0 25%}
+  .dots{grid-template-columns:repeat(10,1fr);gap:6px}.dot{width:auto;aspect-ratio:1}
+  .sp{grid-template-columns:1fr;gap:4px}
+  .pill .mark{display:none}.pill a.t{padding:8px 9px;font-size:11px}
+  .track{border-top:0}.gate{border-top:1px solid var(--line-2)}.gate::before{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.tok{display:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <b>GroundedOps</b>
-  <a href="#videos">Videos</a><a href="#how">How it works</a><a href="#product">Product</a><a href="#office">Agent office</a><a href="#engineering">Engineering</a><a href="#results">Results</a><a href="#docs">Docs</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16 9.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+  <symbol id="i-page" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11m0-1V4.5a1.5 1.5 0 0 1 3 0V10m0 0V5.5a1.5 1.5 0 0 1 3 0V12m0-1.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-4.8-2.4L4 14.5a1.6 1.6 0 0 1 2.4-2L7 13"/></symbol>
+  <symbol id="i-picker" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5M8 17h3"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></symbol>
+  <symbol id="i-review" viewBox="0 0 24 24"><path d="M4 5h11M4 10h8M4 15h6"/><path d="m13 17 2.5 2.5L21 14"/></symbol>
+  <symbol id="i-gap" viewBox="0 0 24 24"><path d="M5 20V10M10 20V4M15 20v-7M20 20v-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1.2-3.4 3.6-5 6.5-5s5.3 1.6 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18 15.3c1.7.7 2.9 2.2 3.5 4.7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol>
+</svg>
+
+<div class="bar" id="bar"></div>
+<div class="navwrap"><nav class="pill" aria-label="Sections">
+  <a class="mark" href="#top">GroundedOps</a>
+  <a class="t" href="#watch">Watch</a><a class="t" href="#how">How</a><a class="t" href="#product">Product</a><a class="t" href="#office">Office</a><a class="t" href="#proof">Proof</a><a class="t" href="#code">Code</a>
+</nav></div>
+
+<main id="top">
+<header class="hero"><div class="wrap">
+  <div class="hgrid">
+    <div>
+      <div class="lbl">Applied AI &middot; June&ndash;December 2026</div>
+      <h1 id="h1" style="margin-top:18px"><span class="w">Every</span> <span class="w">answer,</span> <span class="w"><span class="s">checked</span></span> <span class="w">against</span> <span class="w">the</span> <span class="w hl">page</span> <span class="w">it</span> <span class="w">came</span> <span class="w">from.</span></h1>
+      <p class="lead">GroundedOps answers customer questions from a company's own manuals, and cites the manual and page every time.</p>
+      <div class="cta">
+        <a class="btn p" href="#watch">Watch it work <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a class="btn" href="https://github.com/hamzahrizvi/groundedops-docs">Read the code <svg class="ico"><use href="#i-out"/></svg></a>
+      </div>
+    </div>
+    <div aria-hidden="true">
+      <div class="page" id="page">
+        <div class="head"><span class="lbl">Model 3 Owner's Manual</span><span class="lbl">p. 154</span></div>
+        <div class="ln h"></div>
+        <div class="ln" style="width:94%"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:72%"></div>
+        <div class="hit"><div class="ln" style="width:97%"></div><div class="ln" style="width:64%"></div><div class="margin">cited</div></div>
+        <div class="ln" style="width:91%"></div><div class="ln" style="width:83%"></div><div class="ln" style="width:58%"></div>
+        <div class="stamp"><div>Checked<b>p.&nbsp;154</b>source</div></div>
+      </div>
+      <div class="ans"><svg class="ico"><use href="#i-check"/></svg><span>Answer shown with its source: pages 10, 154 and 155. No supporting page, no answer.</span></div>
+    </div>
+  </div>
+  <div class="figs rv">
+    <div class="fig"><b data-n="2160" data-suf="+">2,160+</b><span>commits since 1 Jun 2026</span></div>
+    <div class="fig"><b data-n="1185">1,185</b><span>test functions, 153 files</span></div>
+    <div class="fig"><b data-n="284">284</b><span>agent-built fixes merged</span></div>
+    <div class="fig"><b>v2&rarr;v17</b><span>release line</span></div>
+    <div class="fig"><b data-n="0">0</b><span>wrong answers, 19 Dec blind run</span></div>
+  </div>
 </div></header>
 
-<main>
-<div class="wrap hero">
-  <div class="kicker">Applied AI &middot; built June&ndash;December 2026</div>
-  <h1>A support assistant that answers from the manual &mdash; and says so when it can't.</h1>
-  <p class="lead">GroundedOps answers customer questions from a company's own manuals. Every answer is checked against the pages it came from before anyone sees it, and cites the manual and page. An office of AI agents tests it every week and proposes fixes, which merge only through a gate and a human's approval.</p>
-  <div class="btns"><a class="btn" href="#videos">Watch it work</a><a class="btn alt" href="https://github.com/hamzahrizvi/groundedops-docs">Read the code</a><a class="btn alt" href="#docs">Read the documentation</a><a class="btn alt" href="https://hamzahrizvi.github.io/">About the author</a></div>
-  <div class="stats">
-    <div class="stat"><b>6+ months</b><span>first commit 1 Jun 2026, still shipping</span></div>
-    <div class="stat"><b>2,160+</b><span>commits across all branches</span></div>
-    <div class="stat"><b>1,185</b><span>test functions in 153 test files</span></div>
-    <div class="stat"><b>v2 &rarr; v17</b><span>release line, June to December</span></div>
-    <div class="stat"><b>284</b><span>agent-built fixes merged through the gate</span></div>
-    <div class="stat"><b>14</b><span>admin console screens</span></div>
-  </div>
-  <p class="note">The code of the general product is in <a href="https://github.com/hamzahrizvi/groundedops-docs">this repository</a> (no customer documents or settings). Everything on this page is taken from the repository, its test runs and the agent office's records, updated 19 December 2026; figures with an earlier date say so.</p>
-</div>
-
-<section id="videos"><div class="wrap">
-  <div class="kicker">Videos</div>
-  <h2>See it working</h2>
-  <p class="sub">The widget and console videos are real screen recordings of a demo install loaded with nine public manuals from Huawei, Microsoft and Tesla. The answers were not staged or edited. The other two videos explain what happens behind the screen.</p>
-  <div class="videos">
-    <div class="card"><video controls preload="none" poster="media/widget.jpg" src="media/widget.mp4"></video><div class="body"><h3>1 &middot; The widget, as a customer sees it</h3><p>A verified answer that cites pages 10, 154 and 155 of the manual, then an honest refusal with a route to a person. 64 s.</p></div></div>
-    <div class="card"><video controls preload="none" poster="media/how-it-works.jpg" src="media/how-it-works.mp4"></video><div class="body"><h3>2 &middot; How an answer is made and checked</h3><p>Rewrite, reviewed FAQs, hybrid search, confidence gate, model routing and the entailment check. 58 s.</p></div></div>
-    <div class="card"><video controls preload="none" poster="media/console.jpg" src="media/console.mp4"></video><div class="body"><h3>3 &middot; The support console</h3><p>Products, documents, FAQs drafted from a 329-page manual, widget branding, answer checks, access and encrypted backups. 85 s.</p></div></div>
-    <div class="card"><video controls preload="none" poster="media/agent-office.jpg" src="media/agent-office.mp4"></video><div class="body"><h3>4 &middot; The agent office</h3><p>Eight AI departments that test the product blind, triage failures and build fixes behind a merge gate. 52 s.</p></div></div>
+<section id="watch"><div class="wrap">
+  <div class="shead rv"><div class="lbl"><i>01</i> Watch</div><div><h2>Four films, <span class="s">nothing</span> staged.</h2><p class="sub">Real screen recordings of a demo install loaded with nine public manuals from Huawei, Microsoft and Tesla.</p></div></div>
+  <div class="theatre rv">
+    <div>
+      <div class="screen"><video id="vid" controls preload="none" playsinline poster="media/widget.jpg" src="media/widget.mp4"></video></div>
+      <p class="vcap" id="vcap">A verified answer that cites pages 10, 154 and 155 of the manual, then an honest refusal with a route to a person.</p>
+    </div>
+    <div class="chapters" id="chapters">
+      <div class="glide" id="glide"></div>
+      <button class="chap on" data-src="media/widget.mp4" data-poster="media/widget.jpg" data-cap="A verified answer that cites pages 10, 154 and 155 of the manual, then an honest refusal with a route to a person."><span class="n">01</span><b>The widget</b><span>as a customer sees it &middot; 64 s</span></button>
+      <button class="chap" data-src="media/how-it-works.mp4" data-poster="media/how-it-works.jpg" data-cap="Rewrite, reviewed FAQs, hybrid search, confidence gate, model routing and the entailment check."><span class="n">02</span><b>How an answer is made</b><span>and checked &middot; 58 s</span></button>
+      <button class="chap" data-src="media/console.mp4" data-poster="media/console.jpg" data-cap="Products, documents, FAQs drafted from a 329-page manual, widget branding, answer checks, access and encrypted backups."><span class="n">03</span><b>The support console</b><span>for the team &middot; 85 s</span></button>
+      <button class="chap" data-src="media/agent-office.mp4" data-poster="media/agent-office.jpg" data-cap="Eight AI departments that test the product blind, triage failures and build fixes behind a merge gate."><span class="n">04</span><b>The agent office</b><span>that tests it &middot; 52 s</span></button>
+    </div>
   </div>
 </div></section>
 
 <section id="how"><div class="wrap">
-  <div class="kicker">How it works</div>
-  <h2>Every answer passes six steps</h2>
-  <p class="sub">Small models hallucinate when the retrieved pages are thin or off-topic. GroundedOps decides whether it can answer <em>before</em> writing anything, then checks what it wrote.</p>
-  <ol class="pipe">
-    <li><b>Understand the question</b><span>A follow-up such as &ldquo;and how long does that take?&rdquo; is rewritten to stand on its own before searching.</span></li>
-    <li><b>Reviewed answers first</b><span>Curated FAQs are matched first. A near-exact match is served instantly at no AI cost; a close match asks &ldquo;did you mean one of these?&rdquo;</span></li>
-    <li><b>Find the right pages</b><span>Keyword search (BM25) and meaning search (gte-modernbert embeddings) run over the manuals. Rank fusion merges the two lists, and a cross-encoder reranks the result. Tables, numbered steps and pictures are kept intact when documents are split.</span></li>
-    <li><b>Confidence gate</b><span>Nothing relevant: refuse and offer a person. Ambiguous: ask a clarifying question. Confident: go on and write the answer.</span></li>
-    <li><b>Write with the right model</b><span>Each question is routed to one of four roles: extract, fast, accurate or reasoning. It runs online with DeepSeek, OpenAI, Claude or a company gateway, or fully offline through Ollama. The mode can be switched without a restart.</span></li>
-    <li><b>Check before it is shown</b><span>An NLI cross-encoder tests every answer against its sources. A second-opinion check re-reads answers the first check holds back. An answer that cannot be verified is never shown.</span></li>
-  </ol>
+  <div class="shead rv"><div class="lbl"><i>02</i> How</div><div><h2>It decides <span class="s">before</span> it writes.</h2><p class="sub">Six steps between a question and an answer. The last one can still say no.</p></div></div>
+  <div class="track" id="track">
+    <div class="tok" aria-hidden="true"></div>
+    <div class="gate"><span class="n">01</span><h3>Understand</h3><p>Follow-ups are rewritten to stand on their own.</p></div>
+    <div class="gate"><span class="n">02</span><h3>Reviewed first</h3><p>Curated FAQs answer instantly, at no AI cost.</p></div>
+    <div class="gate"><span class="n">03</span><h3>Find the pages</h3><p>Keyword and meaning search, fused and reranked.</p></div>
+    <div class="gate"><span class="n">04</span><h3>Confidence gate</h3><p>Decide whether to answer at all.</p><div class="fork"><span>refuse</span><span>ask</span><span class="g">go</span></div></div>
+    <div class="gate"><span class="n">05</span><h3>Right model</h3><p>Routed to extract, fast, accurate or reasoning.</p></div>
+    <div class="gate"><span class="n">06</span><h3>Check</h3><p>Tested against its sources. Unverified means unshown.</p></div>
+  </div>
+  <details class="dr rv"><summary>How each step works <svg class="ico"><use href="#i-plus"/></svg></summary><div class="drbody">
+    <div><h3>Understand the question</h3><p>A follow-up such as &ldquo;and how long does that take?&rdquo; is rewritten with the conversation before searching.</p></div>
+    <div><h3>Reviewed answers first</h3><p>A near-exact match to a curated FAQ is served instantly. A close match asks &ldquo;did you mean one of these?&rdquo; instead of guessing.</p></div>
+    <div><h3>Find the right pages</h3><p>BM25 and gte-modernbert embeddings run over the manuals; rank fusion merges them and a cross-encoder reranks. Tables, numbered steps and pictures stay whole when documents are split.</p></div>
+    <div><h3>Confidence gate</h3><p>Nothing relevant: refuse and offer a person. Ambiguous: ask which product. Confident: write the answer.</p></div>
+    <div><h3>Write with the right model</h3><p>DeepSeek, OpenAI, Claude or a company gateway online, or fully offline through Ollama. The mode switches without a restart.</p></div>
+    <div><h3>Check before it is shown</h3><p>An NLI cross-encoder tests every answer against its sources, and a second-opinion check re-reads the ones it holds back.</p></div>
+  </div></details>
 </div></section>
 
 <section id="product"><div class="wrap">
-  <div class="kicker">The product</div>
-  <h2>A widget for customers, a console for the support team</h2>
-  <div class="grid2" style="margin-bottom:28px">
-    <div class="box"><h3>Website widget</h3><ul>
-      <li>One <code>&lt;script&gt;</code> tag with no dependencies, plus a WordPress plugin.</li>
-      <li>Visitors choose a product first, so searches stay within the right manuals.</li>
-      <li>Answers cite the manual and pages, link to the PDF, and show pictures cut from the manual.</li>
-      <li>Contact and sales forms, a hand-off to support after a refusal, and ratings.</li>
-      <li>Answers in the visitor's language. French scored 96% and German and Spanish 95% of the English score.</li>
-    </ul></div>
-    <div class="box"><h3>Documents and FAQs</h3><ul>
-      <li>PDF, DOCX and TXT are parsed page by page. On-machine OCR reads scanned pages after an admin approves it.</li>
-      <li>Confluence sync, with a review step and an &ldquo;internal only&rdquo; flag.</li>
-      <li>FAQs are drafted from a manual by AI and saved only after a person reviews them.</li>
-      <li>A gap list of the questions the bot could not answer, most-asked first.</li>
-      <li>Document versions are tracked by hash. A failed re-index rolls back on its own.</li>
-    </ul></div>
+  <div class="shead rv"><div class="lbl"><i>03</i> Product</div><div><h2>One tag for customers. <span class="s">One console</span> for the team.</h2></div></div>
+  <div class="split rv">
+    <div class="side">
+      <div class="lbl"><svg class="ico"><use href="#i-user"/></svg> The widget</div>
+      <div class="row"><svg class="ico"><use href="#i-code"/></svg><div><b>One script tag</b><span>No dependencies, plus a WordPress plugin.</span></div></div>
+      <div class="row"><svg class="ico"><use href="#i-picker"/></svg><div><b>Product first</b><span>Searches stay inside the right manuals.</span></div></div>
+      <div class="row"><svg class="ico"><use href="#i-page"/></svg><div><b>Pages cited</b><span>Links to the PDF and pictures from the manual.</span></div></div>
+      <div class="row"><svg class="ico"><use href="#i-hand"/></svg><div><b>Hand-off</b><span>A route to a person after a refusal.</span></div></div>
+      <div class="row"><svg class="ico"><use href="#i-globe"/></svg><div><b>Their language</b><span>French 96%, German and Spanish 95% of English.</span></div></div>
+    </div>
+    <div class="side">
+      <div class="lbl"><svg class="ico"><use href="#i-team"/></svg> The console</div>
+      <div class="row"><svg class="ico"><use href="#i-scan"/></svg><div><b>Any document</b><span>PDF, DOCX, TXT, OCR for scans, Confluence sync.</span></div></div>
+      <div class="row"><svg class="ico"><use href="#i-review"/></svg><div><b>Drafted, then reviewed</b><span>AI drafts FAQs; nothing goes live unread.</span></div></div>
+      <div class="row"><svg class="ico"><use href="#i-gap"/></svg><div><b>Gap list</b><span>What it couldn't answer, most-asked first.</span></div></div>
+      <div class="row"><svg class="ico"><use href="#i-lock"/></svg><div><b>Locked down</b><span>Staff accounts, SSO, encrypted backups.</span></div></div>
+      <div class="row"><svg class="ico"><use href="#i-check"/></svg><div><b>Answer checks</b><span>Measured effect written beside each setting.</span></div></div>
+    </div>
   </div>
-  <div class="gallery">
-    <figure><img src="img/console/overview.jpg" alt="Console overview with document, filing, FAQ and unanswered counts and a quick-setup checklist" loading="lazy"><figcaption><b>Overview.</b> What needs attention, and a guided setup.</figcaption></figure>
-    <figure><img src="img/console/faq-drafting.jpg" alt="FAQs being drafted from the Model 3 owner's manual, each with a checkbox for review" loading="lazy"><figcaption><b>FAQs drafted from a manual.</b> Nothing goes live until a person has read it.</figcaption></figure>
-    <figure><img src="img/console/products.jpg" alt="Products page with ranges and products" loading="lazy"><figcaption><b>Products.</b> Ranges and products; every document is filed against one.</figcaption></figure>
-    <figure><img src="img/console/documents.jpg" alt="Add documents form with category, product and internal flag" loading="lazy"><figcaption><b>Documents.</b> Upload, file against a product, or mark as internal.</figcaption></figure>
-    <figure><img src="img/console/widget-design.jpg" alt="Widget design page with a live preview" loading="lazy"><figcaption><b>Widget design.</b> Branding with a live preview.</figcaption></figure>
-    <figure><img src="img/console/answer-checks.jpg" alt="Advanced settings for checking answers before they are sent" loading="lazy"><figcaption><b>Answer checks.</b> Second opinion and retries, with measured effects written beside each setting.</figcaption></figure>
-    <figure><img src="img/console/access.jpg" alt="Access and limits for visitors without an account" loading="lazy"><figcaption><b>Access &amp; limits.</b> What visitors without an account may use, and how much.</figcaption></figure>
-    <figure><img src="img/console/backup.jpg" alt="Encrypted backup download form" loading="lazy"><figcaption><b>Backup.</b> Encrypted archives (AES-256-GCM, scrypt-derived key).</figcaption></figure>
-    <figure><img src="img/console/test-chat.jpg" alt="Test chat showing the widget as a customer sees it" loading="lazy"><figcaption><b>Test chat.</b> Staff try the real widget and report bad answers.</figcaption></figure>
+  <div class="strip" aria-label="Console screens">
+    <figure><img src="img/console/overview.jpg" alt="Console overview with counts and a quick-setup checklist" loading="lazy"><figcaption><b>Overview</b> &middot; what needs attention</figcaption></figure>
+    <figure><img src="img/console/faq-drafting.jpg" alt="FAQs drafted from an owner's manual, each with a review checkbox" loading="lazy"><figcaption><b>FAQ drafting</b> &middot; from a 329-page manual</figcaption></figure>
+    <figure><img src="img/console/products.jpg" alt="Products page with ranges and products" loading="lazy"><figcaption><b>Products</b> &middot; every document filed against one</figcaption></figure>
+    <figure><img src="img/console/documents.jpg" alt="Add documents form with category, product and internal flag" loading="lazy"><figcaption><b>Documents</b> &middot; upload, file or mark internal</figcaption></figure>
+    <figure><img src="img/console/widget-design.jpg" alt="Widget design page with a live preview" loading="lazy"><figcaption><b>Widget design</b> &middot; live preview</figcaption></figure>
+    <figure><img src="img/console/answer-checks.jpg" alt="Settings for checking answers before they are sent" loading="lazy"><figcaption><b>Answer checks</b> &middot; second opinion and retries</figcaption></figure>
+    <figure><img src="img/console/access.jpg" alt="Access and limits for visitors" loading="lazy"><figcaption><b>Access &amp; limits</b> &middot; what guests may use</figcaption></figure>
+    <figure><img src="img/console/backup.jpg" alt="Encrypted backup form" loading="lazy"><figcaption><b>Backup</b> &middot; AES-256-GCM archives</figcaption></figure>
+    <figure><img src="img/console/test-chat.jpg" alt="Test chat showing the real widget" loading="lazy"><figcaption><b>Test chat</b> &middot; staff try the real widget</figcaption></figure>
   </div>
 </div></section>
 
 <section id="office"><div class="wrap">
-  <div class="kicker">Quality</div>
-  <h2>An office of AI agents that tests and improves the product</h2>
-  <p class="sub">The agents are built with Claude Code and run on a schedule. They write blind test questions, grade the answers, triage failures, and build fixes on separate branches. A fix merges only through a regression gate, and a human approves every work order. No agent pushes or releases.</p>
-  <div class="grid3" style="margin-bottom:24px">
-    <div class="box"><h3>Customer</h3><p>Weekly. Writes blind questions from the manual text alone, grades the answers, and files one finding per type of failure.</p></div>
-    <div class="box"><h3>Product owner</h3><p>Triages findings, rejects fixes that only patch one question, approves at most three at a time, and writes the report for the human approver.</p></div>
-    <div class="box"><h3>Dev</h3><p>Builds one approved work order in its own git worktree, in three phases (plan, build, check). A cheaper junior model can do the build. Never merges.</p></div>
-    <div class="box"><h3>Security</h3><p>Fortnightly reviews, and a review of every branch before it can merge.</p></div>
-    <div class="box"><h3>Audit</h3><p>Weekly review of the cost and latency per answer, and of the agents themselves.</p></div>
-    <div class="box"><h3>R&amp;D, Marketing, Model picker</h3><p>Monthly research and market comparisons. The model picker chooses the model and effort for each job, so simple jobs run on lighter models.</p></div>
-  </div>
-  <div class="grid2">
-    <div class="box"><h3>The merge gate</h3><ul>
-      <li>No hidden &ldquo;sibling&rdquo; question may drop. These are questions written to catch fixes that only patch one case.</li>
-      <li>No previously right answer may turn wrong.</li>
-      <li>The overall score may not fall by more than 3 points.</li>
-      <li>Plus the product owner's &ldquo;ready to merge&rdquo; and Security's &ldquo;clear&rdquo;.</li>
-    </ul></div>
-    <div class="box"><h3>Seven weeks of the office (8 Oct&ndash;25 Nov)</h3><ul>
-      <li><b>479</b> work orders raised: <b>225</b> merged, <b>100</b> rejected, the rest done without code, deferred or still open.</li>
-      <li><b>1,402</b> agent jobs dispatched since 13 Oct, paced against a usage budget by an hourly dispatcher.</li>
-      <li><b>235</b> security reviews of branches; <b>105</b> blind test runs.</li>
-      <li>By 19 Dec: <b>648</b> work orders raised and <b>284</b> agent-built fixes merged.</li>
-    </ul></div>
+  <div class="shead rv"><div class="lbl"><i>04</i> Office</div><div><h2>Tested every week by an <span class="s">office</span> of agents.</h2><p class="sub">Built with Claude Code and run on a schedule. They test blind, triage and build fixes on their own branches. A person approves every work order; no agent pushes or releases.</p></div></div>
+  <div class="office">
+    <div class="rv">
+      <div class="dept"><b>Customer</b><span class="c">Weekly</span><p>Writes blind questions from the manuals alone and grades the answers.</p></div>
+      <div class="dept"><b>Product owner</b><span class="c">Every pass</span><p>Triages findings, rejects one-question patches, approves at most three at a time.</p></div>
+      <div class="dept"><b>Dev</b><span class="c">Per order</span><p>Plans, builds and checks one work order in its own worktree. Never merges.</p></div>
+      <div class="dept"><b>Security</b><span class="c">Every branch</span><p>Reviews each branch before it can merge, plus fortnightly reviews.</p></div>
+      <div class="dept"><b>Audit</b><span class="c">Weekly</span><p>Cost and latency per answer, and the agents themselves.</p></div>
+      <div class="dept"><b>R&amp;D &middot; Marketing &middot; Model picker</b><span class="c">Monthly</span><p>Research, market comparisons, and the lightest model that can do each job.</p></div>
+    </div>
+    <div class="rv" id="officeside">
+      <div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="ringfg" cx="60" cy="60" r="52"/></svg>
+        <div class="mid"><b>284</b><span>fixes merged<br>of 648 work orders<br>8 Oct &ndash; 19 Dec</span></div></div>
+      <div class="gatelist"><span class="lbl">A fix merges only if</span>
+        <div class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>no hidden &ldquo;sibling&rdquo; question drops</div>
+        <div class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>no right answer turns wrong</div>
+        <div class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>the score falls by 3 points at most</div>
+        <div class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>product owner and Security both sign off</div>
+      </div>
+    </div>
   </div>
 </div></section>
 
-<section id="engineering"><div class="wrap">
-  <div class="kicker">Engineering</div>
-  <h2>Tested, gated and secured like a product, not a demo</h2>
-  <div class="grid3">
-    <div class="box"><h3>Tests and evaluation</h3><ul>
-      <li>1,185 test functions across 153 files, run by CI on every push. On 19 Dec 417 of 418 runner checks passed, 1 skipped (it needs a browser).</li>
-      <li>25 multi-turn scenarios with 168 checks; 154 pass, and CI requires at least 148.</li>
-      <li>An eval harness with a locked baseline and blind, multilingual, image and hold-out sets.</li>
-    </ul></div>
-    <div class="box"><h3>CI</h3><ul>
-      <li>Runs on every push and pull request, and nightly.</li>
-      <li>Requires a hash-pinned dependency lock that matches requirements, and runs a pip-audit vulnerability scan.</li>
-      <li>gitleaks scans the tree and every commit of every branch for secrets.</li>
-    </ul></div>
-    <div class="box"><h3>Security</h3><ul>
-      <li>Per-user accounts (Owner, Admin, Viewer) with scrypt-hashed passwords.</li>
-      <li>HMAC session tokens that end the moment an account is disabled.</li>
-      <li>Microsoft Entra ID and Google sign-in (OIDC with PKCE).</li>
-      <li>API keys encrypted at rest. The admin console is reachable only from the local network by default.</li>
-      <li>Visitor text is deleted after 90 days.</li>
-    </ul></div>
-    <div class="box"><h3>Deployment</h3><ul>
-      <li>One-click Windows install and run scripts, macOS/Linux scripts, and a Linux server guide.</li>
-      <li>Model versions pinned; runs offline once models are downloaded.</li>
-      <li>A Cloudflare tunnel option for exposing the widget.</li>
-    </ul></div>
-    <div class="box"><h3>Cost control</h3><ul>
-      <li>Provider failover with cooldowns, and an email alert before credit runs out.</li>
-      <li>Per-visitor quotas and signed widget tokens.</li>
-      <li>Answering FAQs needs no AI calls at all.</li>
-    </ul></div>
-    <div class="box"><h3>Also built</h3><ul>
-      <li>An MCP server so Claude Desktop, Claude Code or Cursor can ask the manuals.</li>
-      <li>A <a href="https://hamzahrizvi.github.io/groundedops-site/">marketing site</a> with its own &ldquo;Ask us&rdquo; bot, running as a separate instance.</li>
-    </ul></div>
+<section id="proof"><div class="wrap">
+  <div class="shead rv"><div class="lbl"><i>05</i> Proof</div><div><h2>Numbers, with their <span class="s">caveats.</span></h2></div></div>
+  <div class="proof rv" id="proofbox">
+    <div>
+      <div class="dots" id="dots" aria-label="36 right, 3 half right, 1 safely declined, out of 40"></div>
+      <div class="key"><span><i class="f"></i>36 right</span><span><i class="h"></i>3 half right</span><span><i class="o"></i>1 declined</span></div>
+    </div>
+    <div>
+      <div class="big">0 <span class="s">wrong.</span></div>
+      <p style="margin-top:14px;font-size:17px;color:var(--ink-2);max-width:40ch">40 new blind questions on 19 December 2026. The run before: 64 of 77 right, also 0 wrong.</p>
+      <div class="caveat"><svg class="ico"><use href="#i-alert"/></svg><span>Every blind run uses new questions, so runs aren't directly comparable. A 40-question run moves 8 to 9 points between runs.</span></div>
+    </div>
+  </div>
+  <div class="ledger rv">
+    <div class="lr"><div class="v">68&rarr;96<small>%</small></div><div class="w">Second-opinion answer check<em>Questions answered, 57 questions &times; 3 runs</em></div><div class="src">User guide</div></div>
+    <div class="lr"><div class="v">81.2<small>%</small></div><div class="w">80 harder blind questions<em>Against 92.9% for a model given each whole manual</em></div><div class="src">23 Nov 2026</div></div>
+    <div class="lr"><div class="v">86.2&rarr;91.7<small>%</small></div><div class="w">Chat keeps product scope<em>Release 17.3</em></div><div class="src">Release notes</div></div>
+    <div class="lr"><div class="v">78&rarr;89.8<small>%</small></div><div class="w">Live stress test<em>59 turns as expected</em></div><div class="src">25 Sep 2026</div></div>
+    <div class="lr"><div class="v">69&rarr;100<small>%</small></div><div class="w">Original benchmark, fully offline<em>16 cases</em></div><div class="src">Benchmarks file</div></div>
+    <div class="lr"><div class="v">$0.003</div><div class="w">Cost per answer<em>12 s median on the hardest set, DeepSeek V4 Flash</em></div><div class="src">23 Nov 2026</div></div>
+  </div>
+  <div class="rel" id="rel">
+    <div><b>v2.0</b><span>5 Jun</span></div><div><b>v7.0</b><span>2 Jul</span></div><div><b>v11.3</b><span>7 Aug</span></div><div><b>v16.0</b><span>25 Aug</span></div><div><b>v16.3</b><span>25 Sep</span></div><div><b>v17.0</b><span>8 Oct</span></div><div><b>v17.0-general</b><span>17 Nov</span></div><div><b>v17.1-rc1</b><span>16 Dec</span></div>
   </div>
 </div></section>
 
-<section id="results"><div class="wrap">
-  <div class="kicker">Measured results</div>
-  <h2>Numbers, with their caveats</h2>
-  <p class="sub">Each blind run uses new questions, and the set grew from 40 to 80 harder questions in November. Scores from different runs are not directly comparable; a 40-question run varies by about 8 to 9 points from run to run.</p>
-  <div class="tablewrap"><table>
-    <tr><th>What</th><th>Result</th><th>When / source</th></tr>
-    <tr><td>Blind test, 40 new questions</td><td>36 right, <span class="up">0 wrong</span> (3 half right, 1 safely declined)</td><td>19 Dec 2026, agent office run</td></tr>
-    <tr><td>Blind test, 77 new questions, current customer release</td><td>64 right, <span class="up">0 wrong</span></td><td>Dec 2026, agent office run</td></tr>
-    <tr><td>Second-opinion answer check</td><td>Answered questions <span class="up">68% &rarr; 96%</span> (57 questions &times; 3 runs)</td><td>User guide</td></tr>
-    <tr><td>Original benchmark, fully offline</td><td><span class="up">69% &rarr; 100%</span> on 16 cases</td><td>Benchmarks file</td></tr>
-    <tr><td>Live stress test</td><td><span class="up">78.0% &rarr; 89.8%</span> of 59 turns as expected</td><td>25 Sep 2026</td></tr>
-    <tr><td>Blind test sets, 40 questions</td><td>75.0% on 8 Oct; 87&ndash;97% on runs from 19 to 22 Oct</td><td>Agent office runs</td></tr>
-    <tr><td>Blind test set, 80 harder questions</td><td>81.2%, against 92.9% for an AI model given each whole manual</td><td>23 Nov 2026</td></tr>
-    <tr><td>Chat keeps product scope (v17.3)</td><td><span class="up">86.2% &rarr; 91.7%</span></td><td>Release notes</td></tr>
-    <tr><td>Answers in other languages</td><td>French 96%, German 95%, Spanish 95% of the English score</td><td>22 Oct 2026</td></tr>
-    <tr><td>Cost and speed per answer</td><td>About $0.003 and a 12 s median on the hardest set, with DeepSeek V4 Flash</td><td>23 Nov 2026</td></tr>
-  </table></div>
-  <h3 style="margin-top:32px">Release history</h3>
-  <div class="timeline" style="margin-top:12px">
-    <span><b>v2.0</b> 5 Jun</span><span><b>v5.0</b> 17 Jun</span><span><b>v7.0</b> 2 Jul</span><span><b>v10.0</b> 14 Jul</span><span><b>v11.3</b> 7 Aug</span><span><b>v16.0</b> 25 Aug</span><span><b>v16.2</b> 11 Sep</span><span><b>v16.3</b> 25 Sep</span><span><b>v17.0</b> 8 Oct</span><span><b>v17.2</b> 30 Oct</span><span><b>v17.0-general</b> 17 Nov</span><span><b>v17.1-rc1</b> 16 Dec</span>
+<section id="code"><div class="wrap">
+  <div class="shead rv"><div class="lbl"><i>06</i> Code</div><div><h2>Built like a product, <span class="s">not</span> a demo.</h2></div></div>
+  <div class="spec rv">
+    <div>
+      <div class="sp"><span class="lbl">Tests</span><p>1,185 test functions in 153 files. 417 of 418 runner checks pass, 1 skipped (needs a browser), 19 Dec.</p></div>
+      <div class="sp"><span class="lbl">Scenarios</span><p>25 multi-turn scenarios, 168 checks, 154 pass. CI fails below 148.</p></div>
+      <div class="sp"><span class="lbl">CI</span><p>Every push and night: tests, a hash-pinned lock, pip-audit, gitleaks over every commit.</p></div>
+    </div>
+    <div>
+      <div class="sp"><span class="lbl">Security</span><p>Owner, Admin and Viewer accounts, scrypt hashes, Entra ID and Google sign-in, keys encrypted at rest, visitor text deleted after 90 days.</p></div>
+      <div class="sp"><span class="lbl">Cost</span><p>Provider failover, a credit alert, per-visitor quotas, FAQ answers with no model call.</p></div>
+      <div class="sp"><span class="lbl">Runs on</span><p>Windows, macOS and Linux; offline once models are pinned and downloaded.</p></div>
+    </div>
   </div>
-</div></section>
-
-<section id="docs"><div class="wrap">
-  <div class="kicker">Documentation</div>
-  <h2>The full documents</h2>
-  <p class="sub">The documents sit with the code in the same repository, updated 19 December 2026.</p>
-  <div class="tablewrap"><table>
-    <tr><th>Document</th><th>What it covers</th></tr>
-    <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs#readme">README</a></td><td>Architecture, code layout, measured results, configuration and every setting.</td></tr>
-    <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/QUICKSTART.md">QUICKSTART.md</a></td><td>Install and first run.</td></tr>
-    <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/USER_GUIDE.md">USER_GUIDE.md</a></td><td>Using the chat and the admin console.</td></tr>
-    <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/docs/it-reviewer-sheet.md">IT reviewer sheet</a></td><td>Security and data handling, written for a customer's IT reviewer.</td></tr>
-    <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/docs/v17.3-changes.md">v17.3 changes</a></td><td>A release's changes, each with its measured effect.</td></tr>
-    <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/docs/general-test-20261111.md">General product test</a></td><td>The product run on a separate install with other companies' manuals.</td></tr>
-    <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/docs/cleanup-report.md">Clean-up report</a></td><td>A code clean-up review and what changed.</td></tr>
-    <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/SECURITY.md">SECURITY.md</a></td><td>How to report a vulnerability, and the accepted limitations.</td></tr>
-  </table></div>
+  <div class="docs rv" style="margin-top:72px">
+    <a class="d" href="https://github.com/hamzahrizvi/groundedops-docs"><div><b>The code</b><span>The general product: no customer documents or settings.</span></div><svg class="ico"><use href="#i-out"/></svg></a>
+    <a class="d" href="https://github.com/hamzahrizvi/groundedops-docs#readme"><div><b>README</b><span>Architecture, code layout, results and every setting.</span></div><svg class="ico"><use href="#i-out"/></svg></a>
+    <a class="d" href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/QUICKSTART.md"><div><b>Quickstart</b><span>Install and first run.</span></div><svg class="ico"><use href="#i-out"/></svg></a>
+    <a class="d" href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/docs/it-reviewer-sheet.md"><div><b>IT reviewer sheet</b><span>Security and data handling, for a customer's IT team.</span></div><svg class="ico"><use href="#i-out"/></svg></a>
+  </div>
+  <details class="dr rv"><summary>More documents <svg class="ico"><use href="#i-plus"/></svg></summary><div class="drbody">
+    <div><h3><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/USER_GUIDE.md">User guide</a></h3><p>Using the chat and the admin console.</p></div>
+    <div><h3><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/docs/v17.3-changes.md">v17.3 changes</a></h3><p>A release's changes, each with its measured effect.</p></div>
+    <div><h3><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/docs/general-test-20261111.md">General product test</a></h3><p>A separate install with other companies' manuals.</p></div>
+    <div><h3><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/docs/cleanup-report.md">Clean-up report</a></h3><p>A code clean-up review and what changed.</p></div>
+    <div><h3><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/SECURITY.md">Security policy</a></h3><p>Reporting a vulnerability, and the accepted limits.</p></div>
+    <div><h3>Also built</h3><p>An MCP server so Claude Desktop, Claude Code or Cursor can ask the manuals, and a <a href="https://hamzahrizvi.github.io/groundedops-site/">marketing site</a> with its own bot.</p></div>
+  </div></details>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  The demo install uses publicly available manuals from Huawei, Microsoft and Tesla to show the product. GroundedOps is not affiliated with them.
-  <a href="https://github.com/hamzahrizvi/groundedops-docs">Source code on GitHub</a> &middot; <a href="https://hamzahrizvi.github.io/">hamzahrizvi.github.io</a>
+  <span>Figures from the repository, its test runs and the agent office's records, updated 19 Dec 2026; older figures carry their date.<br>Demo manuals from Huawei, Microsoft and Tesla are public; GroundedOps is not affiliated with them.</span>
+  <span><a href="https://hamzahrizvi.github.io/">Hamzah Rizvi</a> &middot; <a href="https://github.com/hamzahrizvi/groundedops-docs">GitHub</a></span>
 </div></footer>
+
+<script>
+(function(){
+  var motion=document.documentElement.classList.contains('js');
+  // headline words and page graphic
+  var h1=document.getElementById('h1'),page=document.getElementById('page');
+  h1.querySelectorAll('.w').forEach(function(w,i){w.style.transitionDelay=(i*70)+'ms'});
+  requestAnimationFrame(function(){setTimeout(function(){h1.classList.add('go');page.classList.add('go')},120)});
+  // dots
+  var dots=document.getElementById('dots');
+  for(var i=0;i<40;i++){var d=document.createElement('i');d.className='dot '+(i<36?'f':i<39?'h':'o');d.style.transitionDelay=(i*28)+'ms';dots.appendChild(d)}
+  // counters
+  function count(el){var n=+el.dataset.n,suf=el.dataset.suf||'',t0=null;if(!motion||!n){return}
+    function step(t){t0=t0||t;var p=Math.min((t-t0)/1400,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(n*e).toLocaleString('en-GB')+suf;if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step)}
+  // reveals
+  var ring=document.getElementById('ringfg'),C=2*Math.PI*52;
+  function show(el){el.classList.add('in');
+    if(el.classList.contains('figs'))el.querySelectorAll('[data-n]').forEach(count);
+    if(el.id==='officeside')ring.style.strokeDasharray=(C*284/648)+' '+C}
+  var els=document.querySelectorAll('.rv,#track,#rel');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})},{threshold:.18});els.forEach(function(e){io.observe(e)})}
+  else els.forEach(show);
+  if(!motion){ring.style.strokeDasharray=(C*284/648)+' '+C}
+  // progress bar + active pill
+  var bar=document.getElementById('bar'),links=[].slice.call(document.querySelectorAll('.pill a.t')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')';
+    var y=h.scrollTop+innerHeight*.35,cur=-1;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur)})}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  // video chapters with gliding highlight
+  var vid=document.getElementById('vid'),cap=document.getElementById('vcap'),glide=document.getElementById('glide'),chs=[].slice.call(document.querySelectorAll('.chap'));
+  function place(b){glide.style.top=b.offsetTop+'px';glide.style.height=b.offsetHeight+'px'}
+  chs.forEach(function(b){b.addEventListener('click',function(){if(b.classList.contains('on'))return;chs.forEach(function(x){x.classList.remove('on')});b.classList.add('on');place(b);
+    var playing=!vid.paused;vid.poster=b.dataset.poster;vid.src=b.dataset.src;cap.textContent=b.dataset.cap;if(playing)vid.play()})});
+  place(chs[0]);addEventListener('resize',function(){place(document.querySelector('.chap.on'))});
+})();
+</script>
 </body>
 </html>

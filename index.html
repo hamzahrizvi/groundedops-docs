@@ -74,19 +74,19 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px soli
 
 <main>
 <div class="wrap hero">
-  <div class="kicker">Applied AI &middot; built June&ndash;November 2026</div>
+  <div class="kicker">Applied AI &middot; built June&ndash;December 2026</div>
   <h1>A support assistant that answers from the manual &mdash; and says so when it can't.</h1>
   <p class="lead">GroundedOps answers customer questions from a company's own manuals. Every answer is checked against the pages it came from before anyone sees it, and cites the manual and page. An office of AI agents tests it every week and proposes fixes, which merge only through a gate and a human's approval.</p>
-  <div class="btns"><a class="btn" href="#videos">Watch it work</a><a class="btn alt" href="#docs">Read the documentation</a><a class="btn alt" href="https://hamzahrizvi.github.io/">About the author</a></div>
+  <div class="btns"><a class="btn" href="#videos">Watch it work</a><a class="btn alt" href="https://github.com/hamzahrizvi/groundedops-docs">Read the code</a><a class="btn alt" href="#docs">Read the documentation</a><a class="btn alt" href="https://hamzahrizvi.github.io/">About the author</a></div>
   <div class="stats">
-    <div class="stat"><b>6 months</b><span>first commit 1 Jun 2026, still shipping</span></div>
-    <div class="stat"><b>1,900+</b><span>commits across all branches</span></div>
-    <div class="stat"><b>1,179</b><span>automated tests in 156 test files</span></div>
-    <div class="stat"><b>v2 &rarr; v17</b><span>release line, June to November</span></div>
-    <div class="stat"><b>225</b><span>agent-built fixes merged through the gate</span></div>
+    <div class="stat"><b>6+ months</b><span>first commit 1 Jun 2026, still shipping</span></div>
+    <div class="stat"><b>2,160+</b><span>commits across all branches</span></div>
+    <div class="stat"><b>1,185</b><span>test functions in 153 test files</span></div>
+    <div class="stat"><b>v2 &rarr; v17</b><span>release line, June to December</span></div>
+    <div class="stat"><b>284</b><span>agent-built fixes merged through the gate</span></div>
     <div class="stat"><b>14</b><span>admin console screens</span></div>
   </div>
-  <p class="note">The source code is private and available on request. Everything on this page is taken from the repository, its test runs and the agent office's records, as of 25 November 2026.</p>
+  <p class="note">The code of the general product is in <a href="https://github.com/hamzahrizvi/groundedops-docs">this repository</a> (no customer documents or settings). Everything on this page is taken from the repository, its test runs and the agent office's records, updated 19 December 2026; figures with an earlier date say so.</p>
 </div>
 
 <section id="videos"><div class="wrap">
@@ -170,6 +170,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px soli
       <li><b>479</b> work orders raised: <b>225</b> merged, <b>100</b> rejected, the rest done without code, deferred or still open.</li>
       <li><b>1,402</b> agent jobs dispatched since 13 Oct, paced against a usage budget by an hourly dispatcher.</li>
       <li><b>235</b> security reviews of branches; <b>105</b> blind test runs.</li>
+      <li>By 19 Dec: <b>648</b> work orders raised and <b>284</b> agent-built fixes merged.</li>
     </ul></div>
   </div>
 </div></section>
@@ -179,8 +180,8 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px soli
   <h2>Tested, gated and secured like a product, not a demo</h2>
   <div class="grid3">
     <div class="box"><h3>Tests and evaluation</h3><ul>
-      <li>1,179 test functions across 156 files, run by CI on every push.</li>
-      <li>A scenario suite with 160 checks; CI requires at least 148 to pass.</li>
+      <li>1,185 test functions across 153 files, run by CI on every push. On 19 Dec 417 of 418 runner checks passed, 1 skipped (it needs a browser).</li>
+      <li>25 multi-turn scenarios with 168 checks; 154 pass, and CI requires at least 148.</li>
       <li>An eval harness with a locked baseline and blind, multilingual, image and hold-out sets.</li>
     </ul></div>
     <div class="box"><h3>CI</h3><ul>
@@ -215,9 +216,11 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px soli
 <section id="results"><div class="wrap">
   <div class="kicker">Measured results</div>
   <h2>Numbers, with their caveats</h2>
-  <p class="sub">Each blind run uses new questions, and the set grew from 40 to 80 harder questions in November. Scores from different runs are not directly comparable; a 40-question run varies by about 9 points from run to run.</p>
+  <p class="sub">Each blind run uses new questions, and the set grew from 40 to 80 harder questions in November. Scores from different runs are not directly comparable; a 40-question run varies by about 8 to 9 points from run to run.</p>
   <div class="tablewrap"><table>
     <tr><th>What</th><th>Result</th><th>When / source</th></tr>
+    <tr><td>Blind test, 40 new questions</td><td>36 right, <span class="up">0 wrong</span> (3 half right, 1 safely declined)</td><td>19 Dec 2026, agent office run</td></tr>
+    <tr><td>Blind test, 77 new questions, current customer release</td><td>64 right, <span class="up">0 wrong</span></td><td>Dec 2026, agent office run</td></tr>
     <tr><td>Second-opinion answer check</td><td>Answered questions <span class="up">68% &rarr; 96%</span> (57 questions &times; 3 runs)</td><td>User guide</td></tr>
     <tr><td>Original benchmark, fully offline</td><td><span class="up">69% &rarr; 100%</span> on 16 cases</td><td>Benchmarks file</td></tr>
     <tr><td>Live stress test</td><td><span class="up">78.0% &rarr; 89.8%</span> of 59 turns as expected</td><td>25 Sep 2026</td></tr>
@@ -229,31 +232,31 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px soli
   </table></div>
   <h3 style="margin-top:32px">Release history</h3>
   <div class="timeline" style="margin-top:12px">
-    <span><b>v2.0</b> 5 Jun</span><span><b>v5.0</b> 17 Jun</span><span><b>v7.0</b> 2 Jul</span><span><b>v10.0</b> 14 Jul</span><span><b>v11.3</b> 7 Aug</span><span><b>v16.0</b> 25 Aug</span><span><b>v16.2</b> 11 Sep</span><span><b>v16.3</b> 25 Sep</span><span><b>v17.0</b> 8 Oct</span><span><b>v17.2</b> 30 Oct</span><span><b>v17.0-general</b> 17 Nov</span>
+    <span><b>v2.0</b> 5 Jun</span><span><b>v5.0</b> 17 Jun</span><span><b>v7.0</b> 2 Jul</span><span><b>v10.0</b> 14 Jul</span><span><b>v11.3</b> 7 Aug</span><span><b>v16.0</b> 25 Aug</span><span><b>v16.2</b> 11 Sep</span><span><b>v16.3</b> 25 Sep</span><span><b>v17.0</b> 8 Oct</span><span><b>v17.2</b> 30 Oct</span><span><b>v17.0-general</b> 17 Nov</span><span><b>v17.1-rc1</b> 16 Dec</span>
   </div>
 </div></section>
 
 <section id="docs"><div class="wrap">
   <div class="kicker">Documentation</div>
   <h2>The full documents</h2>
-  <p class="sub">Copied from the private repository on 25 November 2026. Links inside them to source files will not open.</p>
+  <p class="sub">The documents sit with the code in the same repository, updated 19 December 2026.</p>
   <div class="tablewrap"><table>
     <tr><th>Document</th><th>What it covers</th></tr>
-    <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/SETUP.md">SETUP.md</a></td><td>Architecture, configuration and every setting (the project README).</td></tr>
+    <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs#readme">README</a></td><td>Architecture, code layout, measured results, configuration and every setting.</td></tr>
     <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/QUICKSTART.md">QUICKSTART.md</a></td><td>Install and first run.</td></tr>
     <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/USER_GUIDE.md">USER_GUIDE.md</a></td><td>Using the chat and the admin console.</td></tr>
-    <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/PROJECT_MAP.md">PROJECT_MAP.md</a></td><td>How the code is laid out and how a question flows through it.</td></tr>
     <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/docs/it-reviewer-sheet.md">IT reviewer sheet</a></td><td>Security and data handling, written for a customer's IT reviewer.</td></tr>
     <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/docs/v17.3-changes.md">v17.3 changes</a></td><td>A release's changes, each with its measured effect.</td></tr>
     <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/docs/general-test-20261111.md">General product test</a></td><td>The product run on a separate install with other companies' manuals.</td></tr>
     <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/docs/cleanup-report.md">Clean-up report</a></td><td>A code clean-up review and what changed.</td></tr>
+    <tr><td><a href="https://github.com/hamzahrizvi/groundedops-docs/blob/main/SECURITY.md">SECURITY.md</a></td><td>How to report a vulnerability, and the accepted limitations.</td></tr>
   </table></div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
   The demo install uses publicly available manuals from Huawei, Microsoft and Tesla to show the product. GroundedOps is not affiliated with them.
-  Source code available on request. &middot; <a href="https://hamzahrizvi.github.io/">hamzahrizvi.github.io</a>
+  <a href="https://github.com/hamzahrizvi/groundedops-docs">Source code on GitHub</a> &middot; <a href="https://hamzahrizvi.github.io/">hamzahrizvi.github.io</a>
 </div></footer>
 </body>
 </html>

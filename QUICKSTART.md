@@ -11,16 +11,16 @@ about ten minutes, most of which is the first model download.
   fetches it via `winget` automatically if missing)
 - **8GB RAM free** for API mode, 16GB if you want fully offline mode
 - **An API key** for DeepSeek, OpenAI, or Anthropic — unless running offline
-- Node/npm are **not** required to run the app — only if you're building
-  the frontend from a fresh clone (the installer does this for you)
+- Node/npm are **not** required: the console and the widget are plain
+  HTML and JS served by the backend
 
 ---
 
 ## 2. Install
 
 ```bash
-git clone https://github.com/hamzahrizvi/groundedops.git
-cd groundedops
+git clone https://github.com/hamzahrizvi/groundedops-docs.git
+cd groundedops-docs
 install.cmd          # Windows — double-click, or run from a terminal
 # ./install.sh       # macOS/Linux
 ```
@@ -43,7 +43,7 @@ and you'll need the extra RAM (needs [Ollama](https://ollama.com) too).
 run.cmd
 ```
 
-Rebuilds the frontend if it's stale, starts the backend, and prints
+Starts the backend and prints
 everything you need:
 
 ```

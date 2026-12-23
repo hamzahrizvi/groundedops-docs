@@ -149,10 +149,19 @@ jobs:
         #                                     released memoryview
         #   PYSEC-2026-4406 (CVE-2026-120506) dumps() heap overflow on
         #                                     deeply nested arrays
+        # Ignored 2026-12-23 (published after 21 Dec; the nightly run caught them):
+        #   CVE-2026-137940 pillow 13.0.0, ImageMath division can crash; no fix
+        #                   yet; no code of ours calls ImageMath
+        #   CVE-2026-145808 transformers 5.14.1, `transformers serve` loads any
+        #                   model; we never run transformers serve
+        #   CVE-2026-150312 pypdf 6.21.4, crafted CMap uses excess memory; PDFs
+        #                   come only from staff uploads; drop once the lock
+        #                   moves to pypdf 7.2.0 (office work order, needs a
+        #                   re-ingest test)
         run: |
           cd src
           pip install -r requirements-dev.txt
-          pip-audit -r requirements.lock --no-deps --disable-pip --ignore-vuln PYSEC-2026-311 --ignore-vuln PYSEC-2026-3814 --ignore-vuln PYSEC-2026-3815 --ignore-vuln PYSEC-2026-3813 --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406
+          pip-audit -r requirements.lock --no-deps --disable-pip --ignore-vuln PYSEC-2026-311 --ignore-vuln PYSEC-2026-3814 --ignore-vuln PYSEC-2026-3815 --ignore-vuln PYSEC-2026-3813 --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406 --ignore-vuln CVE-2026-137940 --ignore-vuln CVE-2026-145808 --ignore-vuln CVE-2026-150312
       - name: Validate eval suite schemas
         env:
           GENERATION_MODE: local
